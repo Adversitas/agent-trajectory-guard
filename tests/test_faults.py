@@ -52,6 +52,9 @@ def _cancel_task():
 class Scripted(random.Random):
     """First mutating call: fault after commit; every later draw: no fault."""
 
+    def __new__(cls, draws):  # random.Random.__new__ would try to seed with ``draws`` on 3.10
+        return super().__new__(cls, 0)
+
     def __init__(self, draws):
         super().__init__(0)
         self.draws = list(draws)
