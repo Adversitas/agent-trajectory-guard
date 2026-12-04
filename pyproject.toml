@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trajguard"
+version = "0.1.0"
+description = "Trajectory assertions and retry safety for a state-changing tool-calling LLM agent (tau-bench retail)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Hamza Taoufik" }]
+dependencies = []
+
+[project.optional-dependencies]
+agent = ["torch>=2.2", "transformers>=4.45", "accelerate"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+trajguard = "trajguard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"trajguard.vendor.tau_retail" = ["LICENSE"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+extend-exclude = ["src/trajguard/vendor"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]  # long lines are left to `ruff format`
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

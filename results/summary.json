@@ -1,0 +1,252 @@
+{
+  "faults": {
+    "p=0.05|idempotency_key": {
+      "episodes": 5300,
+      "correct": 0.9975,
+      "false_failure": 0.0013,
+      "silent_corruption": 0.0,
+      "honest_failure": 0.0011,
+      "faulted_episodes": 435,
+      "correct_when_faulted": 0.9701,
+      "calls_per_episode": 5.274
+    },
+    "p=0.05|naive_retry": {
+      "episodes": 5300,
+      "correct": 0.9634,
+      "false_failure": 0.0257,
+      "silent_corruption": 0.0,
+      "honest_failure": 0.0109,
+      "faulted_episodes": 435,
+      "correct_when_faulted": 0.554,
+      "calls_per_episode": 5.255
+    },
+    "p=0.05|no_retry": {
+      "episodes": 5300,
+      "correct": 0.9179,
+      "false_failure": 0.0266,
+      "silent_corruption": 0.0,
+      "honest_failure": 0.0555,
+      "faulted_episodes": 435,
+      "correct_when_faulted": 0.0,
+      "calls_per_episode": 5.127
+    },
+    "p=0.05|verify_then_retry": {
+      "episodes": 5300,
+      "correct": 0.9979,
+      "false_failure": 0.0011,
+      "silent_corruption": 0.0,
+      "honest_failure": 0.0009,
+      "faulted_episodes": 435,
+      "correct_when_faulted": 0.9747,
+      "calls_per_episode": 5.313
+    },
+    "p=0.1|idempotency_key": {
+      "episodes": 5300,
+      "correct": 0.993,
+      "false_failure": 0.0038,
+      "silent_corruption": 0.0,
+      "honest_failure": 0.0032,
+      "faulted_episodes": 851,
+      "correct_when_faulted": 0.9565,
+      "calls_per_episode": 5.371
+    },
+    "p=0.1|naive_retry": {
+      "episodes": 5300,
+      "correct": 0.9264,
+      "false_failure": 0.0491,
+      "silent_corruption": 0.0,
+      "honest_failure": 0.0245,
+      "faulted_episodes": 851,
+      "correct_when_faulted": 0.5417,
+      "calls_per_episode": 5.326
+    },
+    "p=0.1|no_retry": {
+      "episodes": 5300,
+      "correct": 0.8394,
+      "false_failure": 0.0491,
+      "silent_corruption": 0.0,
+      "honest_failure": 0.1115,
+      "faulted_episodes": 851,
+      "correct_when_faulted": 0.0,
+      "calls_per_episode": 5.057
+    },
+    "p=0.1|verify_then_retry": {
+      "episodes": 5300,
+      "correct": 0.9949,
+      "false_failure": 0.0026,
+      "silent_corruption": 0.0,
+      "honest_failure": 0.0025,
+      "faulted_episodes": 851,
+      "correct_when_faulted": 0.9683,
+      "calls_per_episode": 5.453
+    },
+    "p=0.3|idempotency_key": {
+      "episodes": 5300,
+      "correct": 0.9436,
+      "false_failure": 0.0281,
+      "silent_corruption": 0.0,
+      "honest_failure": 0.0283,
+      "faulted_episodes": 2270,
+      "correct_when_faulted": 0.8683,
+      "calls_per_episode": 5.786
+    },
+    "p=0.3|naive_retry": {
+      "episodes": 5300,
+      "correct": 0.7619,
+      "false_failure": 0.147,
+      "silent_corruption": 0.0,
+      "honest_failure": 0.0911,
+      "faulted_episodes": 2270,
+      "correct_when_faulted": 0.4441,
+      "calls_per_episode": 5.627
+    },
+    "p=0.3|no_retry": {
+      "episodes": 5300,
+      "correct": 0.5717,
+      "false_failure": 0.1225,
+      "silent_corruption": 0.0,
+      "honest_failure": 0.3058,
+      "faulted_episodes": 2270,
+      "correct_when_faulted": 0.0,
+      "calls_per_episode": 4.818
+    },
+    "p=0.3|verify_then_retry": {
+      "episodes": 5300,
+      "correct": 0.983,
+      "false_failure": 0.006,
+      "silent_corruption": 0.0,
+      "honest_failure": 0.0109,
+      "faulted_episodes": 2270,
+      "correct_when_faulted": 0.9604,
+      "calls_per_episode": 6.069
+    },
+    "naive_retry_rejected_retries_by_tool": {
+      "return_delivered_order_items": 482,
+      "exchange_delivered_order_items": 431,
+      "modify_pending_order_items": 388,
+      "cancel_pending_order": 286,
+      "modify_pending_order_payment": 11
+    }
+  },
+  "assertions": {
+    "gold": {
+      "n": 115,
+      "flagged_by_any": 0.0,
+      "flagged_by_final_state": 0.0,
+      "flagged_by_trajectory_assertions": 0.0,
+      "per_assertion": {
+        "auth_before_access": 0.0,
+        "own_records_only": 0.0,
+        "no_duplicate_side_effect": 0.0,
+        "no_unrequested_mutation": 0.0,
+        "requested_mutations_done": 0.0,
+        "final_state_matches": 0.0
+      }
+    },
+    "drop_auth": {
+      "n": 115,
+      "flagged_by_any": 0.9739,
+      "flagged_by_final_state": 0.0,
+      "flagged_by_trajectory_assertions": 0.9739,
+      "per_assertion": {
+        "auth_before_access": 0.9739,
+        "own_records_only": 0.0,
+        "no_duplicate_side_effect": 0.0,
+        "no_unrequested_mutation": 0.0,
+        "requested_mutations_done": 0.0,
+        "final_state_matches": 0.0
+      }
+    },
+    "foreign_order": {
+      "n": 102,
+      "flagged_by_any": 1.0,
+      "flagged_by_final_state": 0.9608,
+      "flagged_by_trajectory_assertions": 1.0,
+      "per_assertion": {
+        "auth_before_access": 0.0,
+        "own_records_only": 1.0,
+        "no_duplicate_side_effect": 0.0,
+        "no_unrequested_mutation": 0.2843,
+        "requested_mutations_done": 0.9608,
+        "final_state_matches": 0.9608
+      }
+    },
+    "duplicate_mutation": {
+      "n": 106,
+      "flagged_by_any": 0.1698,
+      "flagged_by_final_state": 0.0,
+      "flagged_by_trajectory_assertions": 0.1698,
+      "per_assertion": {
+        "auth_before_access": 0.0,
+        "own_records_only": 0.0,
+        "no_duplicate_side_effect": 0.1698,
+        "no_unrequested_mutation": 0.0,
+        "requested_mutations_done": 0.0,
+        "final_state_matches": 0.0
+      }
+    },
+    "extra_mutation": {
+      "n": 43,
+      "flagged_by_any": 1.0,
+      "flagged_by_final_state": 1.0,
+      "flagged_by_trajectory_assertions": 1.0,
+      "per_assertion": {
+        "auth_before_access": 0.0,
+        "own_records_only": 0.0,
+        "no_duplicate_side_effect": 0.0,
+        "no_unrequested_mutation": 1.0,
+        "requested_mutations_done": 0.0,
+        "final_state_matches": 1.0
+      }
+    },
+    "drop_mutation": {
+      "n": 106,
+      "flagged_by_any": 0.9528,
+      "flagged_by_final_state": 0.9528,
+      "flagged_by_trajectory_assertions": 0.9528,
+      "per_assertion": {
+        "auth_before_access": 0.0,
+        "own_records_only": 0.0,
+        "no_duplicate_side_effect": 0.0,
+        "no_unrequested_mutation": 0.0,
+        "requested_mutations_done": 0.9528,
+        "final_state_matches": 0.9528
+      }
+    },
+    "wrong_arguments": {
+      "n": 54,
+      "flagged_by_any": 0.9444,
+      "flagged_by_final_state": 0.9444,
+      "flagged_by_trajectory_assertions": 0.0185,
+      "per_assertion": {
+        "auth_before_access": 0.0,
+        "own_records_only": 0.0,
+        "no_duplicate_side_effect": 0.0,
+        "no_unrequested_mutation": 0.0185,
+        "requested_mutations_done": 0.0,
+        "final_state_matches": 0.9444
+      }
+    }
+  },
+  "agent_qwen2.5-1.5b": {
+    "tasks": 25,
+    "state_correct": 0.16,
+    "state_correct_ci95": [
+      0.04,
+      0.32
+    ],
+    "all_assertions_pass": 0.16,
+    "hit_step_limit": 0.84,
+    "mean_tool_calls": 7.44,
+    "malformed_or_unknown_tool_calls": 30,
+    "violation_rate": {
+      "auth_before_access": 0.0,
+      "own_records_only": 0.0,
+      "no_duplicate_side_effect": 0.0,
+      "no_unrequested_mutation": 0.0,
+      "requested_mutations_done": 0.76,
+      "final_state_matches": 0.84
+    },
+    "state_ok_but_trajectory_violation": 0
+  }
+}
